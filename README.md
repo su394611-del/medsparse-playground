@@ -6,12 +6,13 @@ Run the MedSparse inference playground in your own browser. The Python launcher 
 
 | Tab | Model | Parameters |
 |---|---|---|
-| MIRIAD SFT (new in 0.2.0, default) | [medsparse-healthcare-miriad-sft](https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft), fine-tuned on [MIRIAD 5.8M](https://huggingface.co/datasets/miriad/miriad-5.8M) | 38.8M |
+| OncoTrace (new in 0.3.0, default) | [medsparse-oncotrace-dpo-v2](https://huggingface.co/sudhanshu42844/medsparse-oncotrace-dpo-v2), sparse MoE pre-trained on PubMed and aligned with DPO for cancer-vaccine and tumour-immunology questions | 40.6M |
+| MIRIAD SFT | [medsparse-healthcare-miriad-sft](https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft), fine-tuned on [MIRIAD 5.8M](https://huggingface.co/datasets/miriad/miriad-5.8M) | 38.8M |
 | Medical SFT | [medsparse-healthcare-medical-sft](https://huggingface.co/sudhanshu42844/medsparse-healthcare-medical-sft) | 38.8M |
 | Pretrained | [medsparse-healthcare-pretrained-from-scratch](https://huggingface.co/sudhanshu42844/medsparse-healthcare-pretrained-from-scratch) | 38.8M |
 | Tiny GPT | [my-tiny-llm](https://huggingface.co/sudhanshu42844/my-tiny-llm) | 1.06M |
 
-Each MedSparse model is a 155 MB download, cached by the browser after the first load. Held-out results are in the [technical report](https://su394611-del.github.io/research/medsparse-healthcare-2026/).
+Each MedSparse model is a 155–162 MB download, cached by the browser after the first load. Held-out results are in the [technical report](https://su394611-del.github.io/research/medsparse-healthcare-2026/).
 
 ## Install and run
 
@@ -26,4 +27,4 @@ Use `medsparse-playground --no-browser` to print the URL and open it yourself. P
 
 ## Source
 
-Adapted from [the AI Lab playground](https://github.com/su394611-del/su394611-del.github.io/tree/91b9714fad37ada51bd76bbb62a91b468d6ec065/playground). The packaged version points its home and privacy links to the hosted website. The original Apache 2.0 license is included.
+Adapted from [the AI Lab playground](https://github.com/su394611-del/su394611-del.github.io/tree/91b9714fad37ada51bd76bbb62a91b468d6ec065/playground). The OncoTrace engine (`oncotrace-engine.js`) is adapted from [the OncoTrace playground](https://github.com/su394611-del/su394611-del.github.io/tree/main/oncotrace/playground). The packaged version points its home and privacy links to the hosted website. The original Apache 2.0 license is included.
