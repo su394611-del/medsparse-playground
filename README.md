@@ -12,7 +12,7 @@ Run the MedSparse inference playground in your own browser. The Python launcher 
 | Pretrained | [medsparse-healthcare-pretrained-from-scratch](https://huggingface.co/sudhanshu42844/medsparse-healthcare-pretrained-from-scratch) | 38.8M |
 | Tiny GPT | [my-tiny-llm](https://huggingface.co/sudhanshu42844/my-tiny-llm) | 1.06M |
 
-Each MedSparse model is a 155–162 MB download, cached by the browser after the first load. Held-out results are in the [technical report](https://su394611-del.github.io/research/medsparse-healthcare-2026/).
+Each MedSparse model is a 155–162 MB download, cached by the browser after the first load. When a model is updated, the new version replaces the old one. Held-out results are in the [technical report](https://su394611-del.github.io/research/medsparse-healthcare-2026/).
 
 ## Install and run
 
@@ -23,7 +23,11 @@ python -m pip install medsparse-playground
 medsparse-playground
 ```
 
-Use `medsparse-playground --no-browser` to print the URL and open it yourself. Press Ctrl+C in the terminal to stop the server. Model weights are downloaded separately and retain their model-card license terms. The healthcare models are for research and engineering use.
+Use `medsparse-playground --no-browser` to print the URL and open it yourself. Press Ctrl+C in the terminal to stop the server.
+
+The playground runs at `http://127.0.0.1:28765/`. Browsers keep downloaded models separately for each port, so the port stays the same between launches; change it with `--port`. Versions before 0.3.1 used a random port each time, which could leave several copies of a model in your browser. To free that space, clear the site data for `127.0.0.1` in your browser settings.
+
+Model weights are downloaded separately and retain their model-card license terms. The healthcare models are for research and engineering use.
 
 ## Source
 
