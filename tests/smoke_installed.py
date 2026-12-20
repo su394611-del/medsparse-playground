@@ -8,6 +8,8 @@ import subprocess
 import sys
 import time
 
+from medsparse_playground.cli import DEFAULT_PORT
+
 
 def read(url):
     with urlopen(url, timeout=10) as response:
@@ -50,3 +52,40 @@ with TemporaryFile(mode="w+", encoding="utf-8") as output:
         finally:
             launcher.terminate()
             launcher.wait(timeout=10)
+
+
+def launch(output):
+    """Start a launcher and wait for its URL."""
+    launcher = subprocess.Popen(
+        [sys.executable, "-u", "-c", "from medsparse_playground.cli import main; main()", "--no-browser"],
+        stdout=output, stderr=output)
+    for _ in range(100):
+        output.seek(0)
+        match = re.search(r"^http://127\.0\.0\.1:(\d+)/$", output.read(), re.M)
+        if match:
+            return launcher, int(match.group(1))
+        time.sleep(0.1)
+    launcher.terminate()
+    raise RuntimeError("Launcher did not report a URL")
+
+
+def stop(launcher):
+    launcher.terminate()
+    launcher.wait(timeout=10)
+
+
+# Browsers keep downloaded models per port: launches must reuse the port, and a second one must still start.
+with TemporaryFile(mode="w+", encoding="utf-8") as a, TemporaryFile(mode="w+", encoding="utf-8") as b, \
+        TemporaryFile(mode="w+", encoding="utf-8") as c:
+    first, port = launch(a)
+    try:
+        second, other = launch(b)
+        stop(second)
+    finally:
+        stop(first)
+    assert port == DEFAULT_PORT, f"Expected port {DEFAULT_PORT}, got {port}"
+    assert other != port, "Two launchers reported the same port"
+    again, port_again = launch(c)
+    stop(again)
+    assert port_again == port, "The next launch did not reuse the port"
+    print("fixed port OK")

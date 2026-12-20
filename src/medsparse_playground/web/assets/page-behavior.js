@@ -52,7 +52,7 @@
   var worker = null;
   function getWorker() {
     if (worker) return worker;
-    worker = new Worker('assets/worker-src.js?v=0.3.0');
+    worker = new Worker('assets/worker-src.js?v=0.3.1');
     worker.onmessage = onWorkerMessage;
     worker.onerror = function (e) { setStatus(current, 'Something went wrong: ' + (e.message || 'worker error'), 'err'); };
     return worker;
